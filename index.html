@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BundleBag — One Order. Every Category. | bundlebag.in</title>
+  <meta name="description" content="Bundle items from restaurants, grocery marts, pharmacies, and apparel — all in a single delivery. Save up to 40% per order." />
+
+  <!-- Google Fonts: Oswald (600, 700) & Plus Jakarta Sans (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration matching the exact BundleBag Design System -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#08080A',
+              nav: '#0A0A0C',
+              deep: '#0B0B0D',
+              card: '#121216',
+            },
+            amberbrand: {
+              DEFAULT: '#F59E0B',
+              hover: '#D97706',
+              soft: '#FEF3C7',
+              pale: '#FFF6E5',
+            },
+            alabaster: '#FAF8F5',
+            muted: {
+              light: '#D4D4D8',
+              mid: '#9CA3AF',
+              dark: '#6B7280',
+            },
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          keyframes: {
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.94) translateY(8px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.85', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' },
+            },
+          },
+          animation: {
+            popIn: 'popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            pulseGlow: 'pulseGlow 3s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-amberbrand selection:text-obsidian overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (EXACT MATCH TO IMAGE 1)                 -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 h-[68px] bg-obsidian-nav/95 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+      <!-- Left: BundleBag Custom Inline SVG Shopping Bag + Tight Brand Wordmark -->
+      <a href="#home" class="inline-flex items-center gap-2 group focus:outline-none" aria-label="BundleBag Home">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Crisp White Curved Handle -->
+          <path d="M12.5 13V9.8C12.5 6.87 14.96 4.5 18 4.5C21.04 4.5 23.5 6.87 23.5 9.8V13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Vibrant Amber Shopping Bag Body -->
+          <path d="M8 12.2H28L29.6 28.8C29.75 30.35 28.53 31.7 26.97 31.7H9.03C7.47 31.7 6.25 30.35 6.4 28.8L8 12.2Z" fill="#F59E0B"/>
+          <!-- Inner Bag Smile / Gusset Detail -->
+          <path d="M13.2 17.2C13.2 19.6 15.35 21.5 18 21.5C20.65 21.5 22.8 19.6 22.8 17.2" stroke="#0A0A0C" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="text-[23px] font-bold tracking-[-0.03em] leading-none">
+          <span class="text-white">Bundle</span><span class="text-amberbrand">Bag</span>
+        </span>
+      </a>
+
+      <!-- Center: Primary Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <a href="#home" data-nav="home" class="nav-link text-sm font-medium text-amberbrand hover:text-amberbrand transition-colors">Home</a>
+        <a href="#shop" data-nav="shop" class="nav-link text-sm font-medium text-muted-light hover:text-white transition-colors">Shop</a>
+        <a href="#deals" data-nav="deals" class="nav-link text-sm font-medium text-muted-light hover:text-white transition-colors">Deals</a>
+        <a href="#how-it-works" data-nav="how-it-works" class="nav-link text-sm font-medium text-muted-light hover:text-white transition-colors">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link text-sm font-medium text-muted-light hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: Solid Amber Pill 'Shop Now' CTA + Live Cart Count Badge + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="nav-shop-now-btn"
+          type="button"
+          onclick="handleHeaderShopNow()"
+          class="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian-nav text-sm font-bold transition-all cursor-pointer shadow-[0_6px_20px_-4px_rgba(245,158,11,0.45)] active:scale-[0.98]"
+        >
+          <!-- Small Shopping Bag Outline Icon -->
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span>Shop Now</span>
+          <!-- Live Item Count Badge (Shown automatically when cart has items) -->
+          <span
+            id="nav-cart-badge"
+            class="hidden ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-amberbrand text-[11px] font-bold inline-flex items-center justify-center"
+          >0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 text-white hover:bg-white/10 transition-colors cursor-pointer"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-nav/98 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-1">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-amberbrand bg-white/[0.04]">Home</a>
+      <a href="#shop" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-muted-light hover:bg-white/[0.04] hover:text-white">Shop</a>
+      <a href="#deals" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-muted-light hover:bg-white/[0.04] hover:text-white">Deals</a>
+      <a href="#how-it-works" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-muted-light hover:bg-white/[0.04] hover:text-white">About</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-muted-light hover:bg-white/[0.04] hover:text-white">Contact</a>
+      <button
+        type="button"
+        onclick="closeMobileMenu(); openCartDrawer();"
+        class="w-full mt-2 py-2.5 px-4 rounded-xl bg-white/10 text-white text-sm font-semibold flex items-center justify-between"
+      >
+        <span>Open My Bundle Bag</span>
+        <span id="mobile-menu-count" class="px-2 py-0.5 rounded-full bg-amberbrand text-obsidian text-xs font-bold">0 items</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (STRICT MATCH TO IMAGE 1 — NO FLOATING SAVINGS CARD)  -->
+  <!-- ===================================================================== -->
+  <section
+    id="home"
+    class="relative mt-[68px] min-h-[600px] lg:min-h-[650px] max-h-[760px] flex items-center overflow-hidden bg-gradient-to-br from-[#08080A] via-[#17130E] to-[#111913]"
+  >
+    <!-- Full-Bleed Dark-Lit Vegetable Delivery Box Background Photograph -->
+    <div class="absolute inset-0 z-0">
+      <img
+        id="hero-bg-image"
+        src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=1920&q=85"
+        alt="Open delivery box filled with fresh colorful vegetables including broccoli, carrots, bell peppers, and greens"
+        class="w-full h-full object-cover object-center transition-all duration-500"
+        onerror="this.onerror=null;this.style.opacity='0';"
+      />
+
+      <!-- Realistic Angled Smartphone Visual Over the Vegetable Box (Mirrors Image 1) -->
+      <!-- Automatically hidden when the user uploads/drops their own custom Image 1 hero photo -->
+      <div
+        id="hero-phone-mockup"
+        class="hidden md:flex absolute inset-y-0 right-[6%] lg:right-[15%] xl:right-[20%] items-center justify-center pointer-events-none select-none z-[1]"
+      >
+        <!-- Subtle Warm Vignette Halo Around Phone -->
+        <div class="relative transform rotate-[24deg] translate-y-4">
+          <div class="absolute -inset-12 rounded-full bg-black/40 blur-3xl"></div>
+
+          <!-- Realistic Smartphone Bezel Frame -->
+          <div class="relative w-[225px] lg:w-[255px] h-[440px] lg:h-[495px] rounded-[36px] bg-gradient-to-b from-[#2A2D33] via-[#111317] to-[#1F2228] p-[8px] shadow-[22px_34px_65px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.14)]">
+            <!-- Side Hardware Buttons -->
+            <span class="absolute -right-[3px] top-[105px] w-[3px] h-14 rounded-r bg-zinc-600/80"></span>
+            <span class="absolute -left-[3px] top-[95px] w-[3px] h-9 rounded-l bg-zinc-600/80"></span>
+            <span class="absolute -left-[3px] top-[142px] w-[3px] h-9 rounded-l bg-zinc-600/80"></span>
+
+            <!-- Inner Dark Teal/Navy Delivery Confirmation Screen -->
+            <div class="relative w-full h-full rounded-[29px] overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#123C4A_0%,#09222C_58%,#051319_100%)] flex flex-col items-center justify-between px-5 py-7">
+              <!-- Top Speaker & Glass Glare -->
+              <div class="w-16 h-1.5 rounded-full bg-black/55 border border-white/10"></div>
+              <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.11] pointer-events-none"></div>
+
+              <!-- Center Glowing Cyan Open Parcel Illustration + Text -->
+              <div class="relative z-10 flex flex-col items-center text-center my-auto">
+                <!-- Glowing Cyan Parcel Box with Checkmark & Sparkles -->
+                <div class="relative mb-5 animate-pulseGlow">
+                  <div class="absolute inset-0 rounded-full bg-cyan-400/20 blur-xl"></div>
+                  <svg class="relative w-28 h-28 lg:w-32 lg:h-32 drop-shadow-[0_0_14px_rgba(34,211,238,0.55)]" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Radiating Sparkle Burst Lines & Dots -->
+                    <path d="M64 10V18M34 22L40 28M94 22L88 28M19 49H27M101 49H109M28 74L34 69M100 74L94 69" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+                    <circle cx="48" cy="18" r="2" fill="#67E8F9"/>
+                    <circle cx="82" cy="19" r="2" fill="#67E8F9"/>
+                    <circle cx="24" cy="34" r="2" fill="#22D3EE"/>
+                    <circle cx="104" cy="36" r="2" fill="#22D3EE"/>
+                    <!-- Checkmark Circle Badge Above Box -->
+                    <circle cx="64" cy="38" r="13" fill="#0A2833" stroke="#22D3EE" stroke-width="2.6"/>
+                    <path d="M58.5 38.3L62.2 42L70 34.2" stroke="#67E8F9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Open Delivery Parcel Box (Isometric Wireframe + Soft Cyan Fill) -->
+                    <path d="M35 61L64 49L93 61L64 73L35 61Z" fill="#22D3EE" fill-opacity="0.16" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M35 61V93L64 106V73L35 61Z" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M93 61V93L64 106V73L93 61Z" fill="#0284C7" fill-opacity="0.24" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>
+                    <!-- Open Top Flaps -->
+                    <path d="M35 61L24 53L52 42L64 49" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M93 61L104 53L76 42L64 49" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <!-- Screen Headline matching Image 1 -->
+                <p class="text-[15px] lg:text-[17px] font-medium text-cyan-200/95 leading-snug tracking-wide">
+                  Your order<br />has been delivered
+                </p>
+              </div>
+
+              <!-- Bright Cyan Pill Button at Bottom of Phone Screen -->
+              <div class="relative z-10 w-full flex justify-center pb-2">
+                <span class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-[#06B6D4] to-[#22D3EE] text-[#051B24] text-[10px] font-bold uppercase tracking-wider shadow-[0_6px_18px_rgba(6,182,212,0.45)]">
+                  Continue Shopping
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Smooth Left-to-Right Editorial Dark Gradient Scrim -->
+      <div
+        class="absolute inset-0 z-[2]"
+        style="background: linear-gradient(90deg, rgba(8,8,10,0.90) 0%, rgba(8,8,10,0.72) 40%, rgba(8,8,10,0.25) 72%, rgba(8,8,10,0.15) 100%);"
+      ></div>
+      <!-- Subtle Warm Bottom/Top Edge Vignette -->
+      <div class="absolute inset-0 z-[2] bg-gradient-to-t from-[#08080A]/85 via-transparent to-[#08080A]/45 pointer-events-none"></div>
+    </div>
+
+    <!-- Drag-and-Drop Overlay Indicator for Hero Image Replacement -->
+    <div
+      id="hero-drop-overlay"
+      class="hidden absolute inset-4 z-30 rounded-3xl border-2 border-dashed border-amberbrand bg-obsidian/80 backdrop-blur-sm items-center justify-center text-center pointer-events-none"
+    >
+      <div class="px-6 py-5 rounded-2xl bg-obsidian-card border border-amberbrand/40 shadow-2xl">
+        <p class="font-display uppercase text-2xl text-amberbrand tracking-wide">Drop Your Hero Image Here</p>
+        <p class="text-sm text-muted-light mt-1">Replaces the hero background cleanly and hides the mockup phone</p>
+      </div>
+    </div>
+
+    <!-- Left-Aligned Editorial Stack (max-width: 590px, NO extra cards anywhere in hero) -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="max-w-[590px]">
+
+        <!-- Row of 4 Dark Frosted-Glass Category Pills -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <button
+            type="button"
+            onclick="jumpToCategory('restaurants')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-amberbrand hover:text-obsidian backdrop-blur-md border border-white/20 hover:border-amberbrand text-xs font-medium text-white transition-all cursor-pointer"
+          >
+            <span aria-hidden="true">🍽️</span>
+            <span>Restaurants</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="jumpToCategory('grocery')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-amberbrand hover:text-obsidian backdrop-blur-md border border-white/20 hover:border-amberbrand text-xs font-medium text-white transition-all cursor-pointer"
+          >
+            <span aria-hidden="true">🛒</span>
+            <span>Grocery</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="jumpToCategory('pharmacy')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-amberbrand hover:text-obsidian backdrop-blur-md border border-white/20 hover:border-amberbrand text-xs font-medium text-white transition-all cursor-pointer"
+          >
+            <span aria-hidden="true">💊</span>
+            <span>Pharmacy</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="jumpToCategory('apparel')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-amberbrand hover:text-obsidian backdrop-blur-md border border-white/20 hover:border-amberbrand text-xs font-medium text-white transition-all cursor-pointer"
+          >
+            <span aria-hidden="true">👗</span>
+            <span>Apparel</span>
+          </button>
+        </div>
+
+        <!-- Giant Uppercase Condensed Oswald 2-Line Headline -->
+        <h1 class="font-display font-bold uppercase text-white tracking-[-0.01em] leading-[0.96] text-[clamp(3.3rem,6vw,5.2rem)]">
+          ONE ORDER. EVERY<br />
+          CATEGORY.
+        </h1>
+
+        <!-- Subtitle (17px, #D4D4D8, max-width 490px) -->
+        <p class="mt-5 text-[17px] text-muted-light max-w-[490px] leading-relaxed font-normal">
+          Bundle items from restaurants, grocery marts, pharmacies, and apparel — all in a single delivery. Save more, stress less.
+        </p>
+
+        <!-- Two Side-by-Side Pill Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#shop"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian text-sm font-bold transition-all shadow-[0_10px_28px_-6px_rgba(245,158,11,0.5)] hover:-translate-y-0.5"
+          >
+            <span>Start Bundling</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a
+            href="#how-it-works"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-sm font-semibold transition-all"
+          >
+            See How It Works
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Discreet Bottom-Right Hero Image Upload / Reset Control -->
+    <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-6 z-20 flex items-center gap-2">
+      <input
+        id="hero-image-upload"
+        type="file"
+        accept="image/*"
+        class="hidden"
+        onchange="handleHeroImageFile(this.files[0])"
+      />
+      <button
+        id="hero-reset-btn"
+        type="button"
+        onclick="resetHeroImage()"
+        class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 text-[11px] font-medium text-muted-light hover:text-white transition-all cursor-pointer"
+        title="Restore default hero scene"
+      >
+        <span>↺ Reset</span>
+      </button>
+      <label
+        for="hero-image-upload"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 hover:border-amberbrand/60 text-[11px] font-medium text-muted-light hover:text-white transition-all cursor-pointer"
+        title="Upload or drag-and-drop your own hero background photo"
+      >
+        <svg class="w-3.5 h-3.5 text-amberbrand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+        <span>Upload Hero Image</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. DARK 4-COLUMN FEATURE TRUST BAR (EXACT MATCH TO IMAGE 2 TOP)       -->
+  <!-- ===================================================================== -->
+  <section class="bg-obsidian-nav border-y border-white/[0.07]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+
+        <!-- Trust Item 1: Free Delivery -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amberbrand/10 border border-amberbrand/20 flex items-center justify-center text-amberbrand shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white leading-tight">Free Delivery</h2>
+            <p class="text-xs text-muted-mid mt-0.5">On bundles above ₹499</p>
+          </div>
+        </div>
+
+        <!-- Trust Item 2: 4 Categories -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amberbrand/10 border border-amberbrand/20 flex items-center justify-center text-amberbrand shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white leading-tight">4 Categories</h2>
+            <p class="text-xs text-muted-mid mt-0.5">Food, Grocery, Pharma &amp; Apparel</p>
+          </div>
+        </div>
+
+        <!-- Trust Item 3: Bundle Savings -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amberbrand/10 border border-amberbrand/20 flex items-center justify-center text-amberbrand shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white leading-tight">Bundle Savings</h2>
+            <p class="text-xs text-muted-mid mt-0.5">Save up to 40% per order</p>
+          </div>
+        </div>
+
+        <!-- Trust Item 4: Fast Delivery -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amberbrand/10 border border-amberbrand/20 flex items-center justify-center text-amberbrand shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white leading-tight">Fast Delivery</h2>
+            <p class="text-xs text-muted-mid mt-0.5">Same-day across your city</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SHOP BY CATEGORY SECTION (EXACT MATCH TO IMAGE 2)                  -->
+  <!-- ===================================================================== -->
+  <section id="categories" class="bg-white text-obsidian py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Centered Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-amberbrand mb-2.5">SHOP BY CATEGORY</p>
+        <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl text-obsidian tracking-tight leading-none">
+          EVERYTHING YOU NEED, BUNDLED TOGETHER
+        </h2>
+        <p class="text-muted-dark text-sm sm:text-base mt-4 leading-relaxed">
+          Pick items from any category and we'll deliver them in one go — no separate orders, no separate fees.
+        </p>
+      </div>
+
+      <!-- 4 Tall Rounded Vertical Cards (~360px height, rounded-2xl) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1: Restaurants (Indian curry & naan spread photo) -->
+        <article
+          onclick="jumpToCategory('restaurants')"
+          class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_30px_-10px_rgba(8,8,10,0.18)] bg-gradient-to-br from-amber-950 via-stone-900 to-obsidian"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80"
+            alt="Indian curry and naan spread from local restaurants"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            onerror="this.onerror=null;this.style.opacity='0';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberbrand text-obsidian text-xs font-bold shadow-sm">
+            Food &amp; Drinks
+          </span>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end">
+            <span class="text-2xl mb-1.5" aria-hidden="true">🍽️</span>
+            <h3 class="font-display font-bold uppercase text-2xl text-white tracking-wide">RESTAURANTS</h3>
+            <p class="text-xs text-muted-light mt-1 leading-relaxed">
+              Meals, snacks &amp; beverages from top local restaurants
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Grocery Marts (Fresh citrus & bananas crate photo) -->
+        <article
+          onclick="jumpToCategory('grocery')"
+          class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_30px_-10px_rgba(8,8,10,0.18)] bg-gradient-to-br from-emerald-950 via-amber-950 to-obsidian"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=900&q=80"
+            alt="Fresh citrus, bananas, and daily grocery produce crate"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            onerror="this.onerror=null;this.style.opacity='0';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberbrand text-obsidian text-xs font-bold shadow-sm">
+            Daily Essentials
+          </span>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end">
+            <span class="text-2xl mb-1.5" aria-hidden="true">🛒</span>
+            <h3 class="font-display font-bold uppercase text-2xl text-white tracking-wide">GROCERY MARTS</h3>
+            <p class="text-xs text-muted-light mt-1 leading-relaxed">
+              Fresh produce, daily essentials &amp; pantry staples
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Pharmacies (Pharmacy counter / pharmacist photo) -->
+        <article
+          onclick="jumpToCategory('pharmacy')"
+          class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_30px_-10px_rgba(8,8,10,0.18)] bg-gradient-to-br from-sky-950 via-slate-900 to-obsidian"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=80"
+            alt="Pharmacist assisting customer at a modern pharmacy counter"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            onerror="this.onerror=null;this.style.opacity='0';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10"></div>
+
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberbrand text-obsidian text-xs font-bold shadow-sm">
+            Health &amp; Wellness
+          </span>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end">
+            <span class="text-2xl mb-1.5" aria-hidden="true">💊</span>
+            <h3 class="font-display font-bold uppercase text-2xl text-white tracking-wide">PHARMACIES</h3>
+            <p class="text-xs text-muted-light mt-1 leading-relaxed">
+              Medicines, health supplements &amp; wellness products
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: Apparel (Folded colorful fashion apparel photo) -->
+        <article
+          onclick="jumpToCategory('apparel')"
+          class="group relative h-[360px] rounded-2xl overflow-hidden cursor-pointer shadow-[0_12px_30px_-10px_rgba(8,8,10,0.18)] bg-gradient-to-br from-stone-800 via-zinc-900 to-obsidian"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80"
+            alt="Folded colorful fashion clothing and apparel bundles"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            onerror="this.onerror=null;this.style.opacity='0';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberbrand text-obsidian text-xs font-bold shadow-sm">
+            Fashion
+          </span>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end">
+            <span class="text-2xl mb-1.5" aria-hidden="true">👗</span>
+            <h3 class="font-display font-bold uppercase text-2xl text-white tracking-wide">APPAREL</h3>
+            <p class="text-xs text-muted-light mt-1 leading-relaxed">
+              Clothing, accessories &amp; fashion bundles curated for you
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. HOW BUNDLEBAG WORKS SECTION (EXACT MATCH TO IMAGE 3)               -->
+  <!-- ===================================================================== -->
+  <section id="how-it-works" class="bg-obsidian text-white py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Centered Oswald Heading -->
+      <div class="text-center mb-16">
+        <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl text-white tracking-tight">
+          HOW BUNDLEBAG WORKS
+        </h2>
+      </div>
+
+      <!-- 3 Horizontal Steps with Thin Horizontal Hairline Connector on Desktop -->
+      <div class="relative grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        <!-- Thin Horizontal Hairline Connector on Desktop -->
+        <div class="hidden md:block absolute top-7 left-[14%] right-[22%] h-px bg-white/10 pointer-events-none"></div>
+
+        <!-- Step 01 -->
+        <div class="relative z-10 flex flex-col items-start">
+          <div class="w-14 h-14 rounded-2xl bg-[rgba(245,158,11,0.12)] border border-[rgba(245,158,11,0.35)] flex items-center justify-center mb-6">
+            <span class="font-display font-bold text-xl text-amberbrand">01</span>
+          </div>
+          <h3 class="font-display font-bold uppercase text-2xl tracking-wide text-white mb-2.5">
+            PICK YOUR ITEMS
+          </h3>
+          <p class="text-sm text-muted-mid leading-relaxed max-w-xs">
+            Browse restaurants, grocery marts, pharmacies, and apparel stores — add anything you need to one cart.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="relative z-10 flex flex-col items-start">
+          <div class="w-14 h-14 rounded-2xl bg-[rgba(245,158,11,0.12)] border border-[rgba(245,158,11,0.35)] flex items-center justify-center mb-6">
+            <span class="font-display font-bold text-xl text-amberbrand">02</span>
+          </div>
+          <h3 class="font-display font-bold uppercase text-2xl tracking-wide text-white mb-2.5">
+            BUNDLE &amp; SAVE
+          </h3>
+          <p class="text-sm text-muted-mid leading-relaxed max-w-xs">
+            The more categories you add, the more you save. Our bundle pricing kicks in automatically at checkout.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="relative z-10 flex flex-col items-start">
+          <div class="w-14 h-14 rounded-2xl bg-[rgba(245,158,11,0.12)] border border-[rgba(245,158,11,0.35)] flex items-center justify-center mb-6">
+            <span class="font-display font-bold text-xl text-amberbrand">03</span>
+          </div>
+          <h3 class="font-display font-bold uppercase text-2xl tracking-wide text-white mb-2.5">
+            ONE DELIVERY
+          </h3>
+          <p class="text-sm text-muted-mid leading-relaxed max-w-xs">
+            Everything arrives together in a single delivery. One order, one fee, zero hassle.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. POPULAR BUNDLES SECTION (EXACT MATCH TO IMAGE 4)                   -->
+  <!-- ===================================================================== -->
+  <section id="deals" class="bg-alabaster text-obsidian py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-11">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amberbrand mb-2">POPULAR BUNDLES</p>
+          <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl text-obsidian tracking-tight leading-none">
+            BUNDLES PEOPLE LOVE
+          </h2>
+        </div>
+
+        <a
+          href="#shop"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-amberbrand hover:text-amberbrand-hover transition-colors group"
+        >
+          <span>Browse All Bundles</span>
+          <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- 3 Crisp White Rounded Curated Bundle Cards -->
+      <div id="popular-bundles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically so quantities stay synced with Bundle Bag -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. INTERACTIVE LIVE BUNDLE BUILDER (#shop)                            -->
+  <!-- ===================================================================== -->
+  <section id="shop" class="bg-white text-obsidian py-20 sm:py-24 border-t border-[#ECEAE4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading & Quick Bag Trigger -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amberbrand mb-2">BUILD YOUR BUNDLE</p>
+          <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl text-obsidian tracking-tight leading-none">
+            MIX CATEGORIES. UNLOCK UP TO 40% OFF.
+          </h2>
+          <p class="text-muted-dark text-sm sm:text-base mt-3 max-w-2xl">
+            Add items from different categories below to automatically activate multi-category bundle pricing in one single delivery.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openCartDrawer()"
+          class="self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-obsidian hover:bg-zinc-800 text-white text-sm font-bold transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 text-amberbrand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span>Open Bundle Bag</span>
+          <span id="builder-bag-badge" class="px-2 py-0.5 rounded-full bg-amberbrand text-obsidian text-xs font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Live Bundle Discount Progress Bar -->
+      <div class="rounded-2xl bg-alabaster border border-[#ECEAE4] p-5 sm:p-6 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian text-amberbrand text-[11px] font-bold uppercase tracking-wider">
+                Live Bundle Savings
+              </span>
+              <h3 id="tracker-headline" class="text-base sm:text-lg font-bold text-obsidian">
+                Add items from 2+ categories to unlock 15% – 40% OFF
+              </h3>
+            </div>
+            <p id="tracker-subtext" class="text-xs sm:text-sm text-muted-dark mt-1">
+              2 categories → 15% OFF • 3 categories → 25% OFF • 4 categories → 40% OFF + Free Priority Delivery
+            </p>
+          </div>
+
+          <!-- 4 Category Checklist Pills -->
+          <div id="tracker-category-pills" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Progress Track -->
+        <div class="h-2.5 w-full rounded-full bg-zinc-200 overflow-hidden mb-4">
+          <div
+            id="tracker-progress-fill"
+            class="h-full rounded-full bg-gradient-to-r from-amberbrand via-amber-400 to-emerald-500 transition-all duration-500"
+            style="width: 4%"
+          ></div>
+        </div>
+
+        <!-- 3 Discount Tier Milestones -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div id="tier-box-2" class="rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 flex items-center justify-between transition-all">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-muted-dark">2 Categories</p>
+              <p class="text-sm font-bold text-obsidian">15% OFF Bundle</p>
+            </div>
+            <span class="tier-pill px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[11px] font-bold">Locked</span>
+          </div>
+
+          <div id="tier-box-3" class="rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 flex items-center justify-between transition-all">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-muted-dark">3 Categories</p>
+              <p class="text-sm font-bold text-obsidian">25% OFF Bundle</p>
+            </div>
+            <span class="tier-pill px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[11px] font-bold">Locked</span>
+          </div>
+
+          <div id="tier-box-4" class="rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 flex items-center justify-between transition-all">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-muted-dark">4 Categories</p>
+              <p class="text-sm font-bold text-obsidian">40% OFF + Free Priority</p>
+            </div>
+            <span class="tier-pill px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[11px] font-bold">Max Tier</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8" role="tablist" aria-label="Filter items by category">
+        <button type="button" data-filter="all" onclick="setCategoryFilter('all')" class="filter-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer bg-obsidian text-white">
+          All (12)
+        </button>
+        <button type="button" data-filter="restaurants" onclick="setCategoryFilter('restaurants')" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer bg-alabaster text-obsidian border border-[#ECEAE4] hover:border-amberbrand">
+          🍽️ Restaurants
+        </button>
+        <button type="button" data-filter="grocery" onclick="setCategoryFilter('grocery')" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer bg-alabaster text-obsidian border border-[#ECEAE4] hover:border-amberbrand">
+          🛒 Grocery Marts
+        </button>
+        <button type="button" data-filter="pharmacy" onclick="setCategoryFilter('pharmacy')" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer bg-alabaster text-obsidian border border-[#ECEAE4] hover:border-amberbrand">
+          💊 Pharmacies
+        </button>
+        <button type="button" data-filter="apparel" onclick="setCategoryFilter('apparel')" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer bg-alabaster text-obsidian border border-[#ECEAE4] hover:border-amberbrand">
+          👗 Apparel
+        </button>
+      </div>
+
+      <!-- 12 Realistic Indian-Priced Products Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FINAL DARK CTA BAND & 4-COLUMN FOOTER (EXACT MATCH TO IMAGE 5)     -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-obsidian text-white">
+
+    <!-- Top CTA Row separated by subtle bottom border -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-b border-white/[0.08]">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-[54px] leading-[1.0] tracking-tight text-white">
+            STOP PLACING THREE ORDERS<br class="hidden sm:inline" /> WHEN ONE WILL DO.
+          </h2>
+          <p class="text-muted-mid text-sm sm:text-base mt-4 leading-relaxed">
+            Join thousands of smart shoppers who bundle their orders and save every single day.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            href="#shop"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian text-sm font-bold transition-all shadow-[0_10px_28px_-6px_rgba(245,158,11,0.45)]"
+          >
+            <span>Start Your First Bundle</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#categories"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/10 border border-white/20 text-white text-sm font-semibold transition-all"
+          >
+            View All Categories
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Column Footer -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Column 1: Brand & Socials -->
+        <div class="space-y-4">
+          <a href="#home" class="inline-flex items-center gap-2">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.5 13V9.8C12.5 6.87 14.96 4.5 18 4.5C21.04 4.5 23.5 6.87 23.5 9.8V13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 12.2H28L29.6 28.8C29.75 30.35 28.53 31.7 26.97 31.7H9.03C7.47 31.7 6.25 30.35 6.4 28.8L8 12.2Z" fill="#F59E0B"/>
+              <path d="M13.2 17.2C13.2 19.6 15.35 21.5 18 21.5C20.65 21.5 22.8 19.6 22.8 17.2" stroke="#0A0A0C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="text-xl font-bold tracking-[-0.03em]">
+              <span class="text-white">Bundle</span><span class="text-amberbrand">Bag</span>
+            </span>
+          </a>
+          <p class="text-sm text-muted-mid leading-relaxed max-w-xs">
+            One order from restaurants, grocery marts, pharmacies &amp; apparel. Bundled savings, single delivery.
+          </p>
+          <!-- Outline Social Icons: Instagram, Facebook, X -->
+          <div class="flex items-center gap-3.5 pt-1 text-muted-mid">
+            <button type="button" onclick="openInfoModal('contact')" aria-label="Instagram" class="hover:text-amberbrand transition-colors cursor-pointer">
+              <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+              </svg>
+            </button>
+            <button type="button" onclick="openInfoModal('contact')" aria-label="Facebook" class="hover:text-amberbrand transition-colors cursor-pointer">
+              <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h-2.5A3.5 3.5 0 009 6.5V10H6v4h3v7h4v-7h3l1-4h-4V6.8c0-.44.36-.8.8-.8H15V3z"/>
+              </svg>
+            </button>
+            <button type="button" onclick="openInfoModal('contact')" aria-label="X" class="hover:text-amberbrand transition-colors cursor-pointer">
+              <svg class="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16M20 4L4 20" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 2: SHOP -->
+        <div>
+          <h3 class="font-display font-semibold uppercase text-xs tracking-[0.16em] text-muted-dark mb-4">SHOP</h3>
+          <ul class="space-y-3 text-sm text-muted-light">
+            <li><a href="#deals" class="hover:text-amberbrand transition-colors">All Bundles</a></li>
+            <li><button type="button" onclick="jumpToCategory('restaurants')" class="hover:text-amberbrand transition-colors cursor-pointer">Restaurants</button></li>
+            <li><button type="button" onclick="jumpToCategory('grocery')" class="hover:text-amberbrand transition-colors cursor-pointer">Grocery Marts</button></li>
+            <li><button type="button" onclick="jumpToCategory('pharmacy')" class="hover:text-amberbrand transition-colors cursor-pointer">Pharmacies</button></li>
+            <li><button type="button" onclick="jumpToCategory('apparel')" class="hover:text-amberbrand transition-colors cursor-pointer">Apparel</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: COMPANY -->
+        <div>
+          <h3 class="font-display font-semibold uppercase text-xs tracking-[0.16em] text-muted-dark mb-4">COMPANY</h3>
+          <ul class="space-y-3 text-sm text-muted-light">
+            <li><a href="#how-it-works" class="hover:text-amberbrand transition-colors">About Us</a></li>
+            <li><a href="#deals" class="hover:text-amberbrand transition-colors">Deals &amp; Offers</a></li>
+            <li><button type="button" onclick="openInfoModal('contact')" class="hover:text-amberbrand transition-colors cursor-pointer">Contact</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: SUPPORT -->
+        <div>
+          <h3 class="font-display font-semibold uppercase text-xs tracking-[0.16em] text-muted-dark mb-4">SUPPORT</h3>
+          <ul class="space-y-3 text-sm text-muted-light">
+            <li><button type="button" onclick="openInfoModal('faqs')" class="hover:text-amberbrand transition-colors cursor-pointer">FAQs</button></li>
+            <li><button type="button" onclick="openInfoModal('shipping')" class="hover:text-amberbrand transition-colors cursor-pointer">Shipping Policy</button></li>
+            <li><button type="button" onclick="openInfoModal('returns')" class="hover:text-amberbrand transition-colors cursor-pointer">Returns &amp; Exchanges</button></li>
+            <li><button type="button" onclick="openInfoModal('track')" class="hover:text-amberbrand transition-colors cursor-pointer">Track Order</button></li>
+            <li><button type="button" onclick="openInfoModal('privacy')" class="hover:text-amberbrand transition-colors cursor-pointer">Privacy Policy</button></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar separated by thin hairline -->
+    <div class="border-t border-white/[0.08]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-dark">
+        <p>&copy; 2026 BundleBag. All rights reserved. bundlebag.in</p>
+        <p>Made with love in India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE FLOATING CART BAR (Shows when items are added on small screens)-->
+  <!-- ===================================================================== -->
+  <div id="mobile-floating-bar" class="fixed bottom-4 inset-x-4 z-40 sm:hidden hidden">
+    <button
+      type="button"
+      onclick="openCartDrawer()"
+      class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-obsidian text-white border border-amberbrand/50 shadow-2xl"
+    >
+      <div class="flex items-center gap-3">
+        <span id="mobile-bar-count" class="px-2.5 py-1 rounded-xl bg-amberbrand text-obsidian text-xs font-bold">0 items</span>
+        <div class="text-left">
+          <p id="mobile-bar-total" class="text-sm font-bold leading-tight">₹0</p>
+          <p id="mobile-bar-sub" class="text-[11px] text-emerald-400 font-medium">Bundle savings active</p>
+        </div>
+      </div>
+      <span class="text-xs font-bold text-amberbrand">View Bag →</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. SLIDE-OVER BUNDLE BAG DRAWER (ITEMS GROUPED BY CATEGORY)           -->
+  <!-- ===================================================================== -->
+  <div
+    id="cart-backdrop"
+    onclick="closeCartDrawer()"
+    class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-obsidian shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Your Bundle Bag"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-obsidian-nav text-white flex items-center justify-between border-b border-white/10 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-amberbrand text-obsidian flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-display uppercase text-xl tracking-wide leading-none">YOUR BUNDLE BAG</h2>
+          <p class="text-[11px] text-muted-mid mt-0.5">Grouped by category • Single delivery</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeCartDrawer()"
+        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+        aria-label="Close Bundle Bag"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Body -->
+    <div class="flex-1 overflow-y-auto">
+      <!-- Free Delivery Progress Bar (₹499 threshold) -->
+      <div class="px-5 py-3.5 bg-alabaster border-b border-[#ECEAE4]">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span id="drawer-delivery-text" class="text-obsidian">Add ₹499 more for FREE delivery</span>
+          <span id="drawer-delivery-pct" class="text-amberbrand font-bold">0%</span>
+        </div>
+        <div class="h-2 rounded-full bg-zinc-200 overflow-hidden">
+          <div id="drawer-delivery-bar" class="h-full rounded-full bg-gradient-to-r from-amberbrand to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Active Multi-Category Discount Tier Strip -->
+      <div class="px-5 py-4 bg-white border-b border-zinc-100">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted-dark">Active Bundle Tier</span>
+          <span id="drawer-tier-badge" class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-bold">0% OFF</span>
+        </div>
+        <p id="drawer-tier-note" class="text-xs text-muted-dark mb-3">Add items from 2+ categories to unlock 15% – 40% OFF.</p>
+        <div id="drawer-cat-grid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Grouped Cart Items Container -->
+      <div id="drawer-grouped-items" class="p-5 space-y-5"></div>
+    </div>
+
+    <!-- Drawer Checkout Footer -->
+    <div class="p-5 bg-white border-t border-zinc-200 shadow-[0_-10px_28px_rgba(0,0,0,0.05)] shrink-0">
+      <!-- City Selector -->
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-100">
+        <label for="checkout-city" class="text-xs font-semibold text-muted-dark">Same-day delivery city:</label>
+        <select id="checkout-city" class="text-xs font-bold text-obsidian bg-alabaster border border-[#E5E2DA] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amberbrand cursor-pointer">
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Delhi NCR">Delhi NCR</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Pune">Pune</option>
+          <option value="Chennai">Chennai</option>
+        </select>
+      </div>
+
+      <!-- Itemized Price Breakdown -->
+      <div class="space-y-1.5 text-sm mb-4">
+        <div class="flex items-center justify-between text-muted-dark">
+          <span>Original Total</span>
+          <span id="summary-original" class="font-semibold text-obsidian">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-emerald-700">
+          <span id="summary-savings-label" class="font-medium">Bundle Savings</span>
+          <span id="summary-savings" class="font-bold">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-muted-dark">
+          <span>Single Delivery Fee</span>
+          <span id="summary-delivery" class="font-semibold text-obsidian">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-obsidian pt-2 border-t border-zinc-200">
+          <span>Total Payable</span>
+          <span id="summary-total" class="text-xl font-bold text-obsidian">₹0</span>
+        </div>
+      </div>
+
+      <button
+        id="place-order-btn"
+        type="button"
+        onclick="placeSingleBundleOrder()"
+        class="w-full py-3.5 px-5 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian text-sm font-bold shadow-[0_8px_24px_-6px_rgba(245,158,11,0.5)] disabled:opacity-45 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span>Place Single Bundle Order</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 10. ANIMATED ORDER CONFIRMATION MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="order-confirm-modal"
+    onclick="closeOrderConfirmModal()"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="w-full max-w-md rounded-3xl bg-white text-obsidian p-6 sm:p-7 shadow-2xl text-center animate-popIn"
+    >
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 border-4 border-emerald-500/25 flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-amberbrand-pale text-amber-700 text-xs font-bold uppercase tracking-wider mb-2">
+        Bundle Confirmed
+      </span>
+      <h3 class="font-display font-bold uppercase text-3xl text-obsidian tracking-tight">
+        ORDER PLACED SUCCESSFULLY
+      </h3>
+      <p class="text-sm text-muted-dark mt-2">
+        Your multi-category items are being consolidated into one delivery.
+      </p>
+
+      <div class="mt-5 rounded-2xl bg-alabaster border border-[#ECEAE4] p-4 text-left space-y-2.5 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b border-[#ECEAE4]">
+          <span class="text-muted-dark">Order ID</span>
+          <span id="modal-order-id" class="font-mono font-bold text-obsidian text-sm">BB-2026-0000</span>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-[#ECEAE4]">
+          <span class="text-muted-dark">Dispatch City</span>
+          <span id="modal-order-city" class="font-semibold text-obsidian">Bengaluru • Same-Day</span>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-[#ECEAE4]">
+          <span class="text-muted-dark">Estimated Delivery</span>
+          <span class="font-bold text-emerald-700">Today, 45 – 60 mins</span>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-[#ECEAE4]">
+          <span class="text-muted-dark">Total Saved</span>
+          <span id="modal-order-savings" class="font-bold text-amber-600">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-sm pt-0.5">
+          <span class="font-bold text-obsidian">Amount Paid</span>
+          <span id="modal-order-total" class="font-bold text-obsidian">₹0</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button
+          type="button"
+          onclick="openTrackerFromConfirmation()"
+          class="flex-1 py-3 px-4 rounded-full bg-obsidian hover:bg-zinc-800 text-white text-sm font-bold transition-colors cursor-pointer"
+        >
+          Track Order
+        </button>
+        <button
+          type="button"
+          onclick="closeOrderConfirmModal()"
+          class="flex-1 py-3 px-4 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian text-sm font-bold transition-colors cursor-pointer"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SUPPORT / INFO / TRACK ORDER MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="info-modal"
+    onclick="closeInfoModal()"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="w-full max-w-lg rounded-3xl bg-obsidian-card border border-white/15 text-white shadow-2xl overflow-hidden animate-popIn"
+    >
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <h3 id="info-modal-title" class="font-display font-bold uppercase text-2xl text-amberbrand tracking-wide">
+          BundleBag Info
+        </h3>
+        <button
+          type="button"
+          onclick="closeInfoModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
+          aria-label="Close Modal"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="p-6 text-sm text-muted-light space-y-4 max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION STACK                                              -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2rem)] sm:w-auto"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * BundleBag Interactive Storefront Engine
+     * Manages:
+     *  - Custom Hero Image upload & drag-and-drop swap (auto-hiding CSS smartphone)
+     *  - 12 products across 4 categories & 3 curated popular bundles
+     *  - Multi-category bundle discount tiers (15% / 25% / 40% + Free Priority Delivery)
+     *  - Slide-over cart drawer with items grouped by category
+     *  - Animated Order Confirmation modal & live Order Tracking modal
+     */
+
+    const DEFAULT_HERO_BG = 'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=1920&q=85';
+
+    const CATEGORIES = {
+      restaurants: { id: 'restaurants', name: 'Restaurants',   short: 'Restaurants', icon: '🍽️', pillBg: 'bg-orange-100 text-orange-800', fallback: 'from-amber-950 via-stone-900 to-obsidian' },
+      grocery:     { id: 'grocery',     name: 'Grocery Marts', short: 'Grocery',     icon: '🛒', pillBg: 'bg-emerald-100 text-emerald-800', fallback: 'from-emerald-950 via-stone-900 to-obsidian' },
+      pharmacy:    { id: 'pharmacy',    name: 'Pharmacies',    short: 'Pharmacy',    icon: '💊', pillBg: 'bg-sky-100 text-sky-800', fallback: 'from-sky-950 via-slate-900 to-obsidian' },
+      apparel:     { id: 'apparel',     name: 'Apparel',       short: 'Apparel',     icon: '👗', pillBg: 'bg-purple-100 text-purple-800', fallback: 'from-zinc-800 via-stone-900 to-obsidian' },
+    };
+
+    // 12 Realistic Indian-priced items (3 per category)
+    const PRODUCTS = [
+      // Restaurants
+      {
+        id: 'rest-1',
+        name: 'Hyderabadi Chicken Dum Biryani',
+        vendor: 'Royal Spice Kitchen',
+        category: 'restaurants',
+        price: 349,
+        unit: 'Serves 1–2 • Mirchi Ka Salan & Raita',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'rest-2',
+        name: 'Paneer Tikka Masala & Garlic Naan',
+        vendor: 'Tandoor House',
+        category: 'restaurants',
+        price: 289,
+        unit: 'Combo Meal • Freshly Baked Naans',
+        image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'rest-3',
+        name: 'Filter Cold Coffee & Butter Croissant',
+        vendor: 'Roast & Crumb Cafe',
+        category: 'restaurants',
+        price: 229,
+        unit: '300 ml Cold Coffee + Flaky Croissant',
+        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80',
+      },
+
+      // Grocery Marts
+      {
+        id: 'groc-1',
+        name: 'Kashmiri Organic Red Apples',
+        vendor: 'FreshFarm Mart',
+        category: 'grocery',
+        price: 199,
+        unit: '1 kg • Handpicked Farm Produce',
+        image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'groc-2',
+        name: 'Fresh Green Salad & Avocado Box',
+        vendor: 'GreenBasket Daily',
+        category: 'grocery',
+        price: 279,
+        unit: '500 g • Washed & Ready to Prep',
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'groc-3',
+        name: 'Cold-Pressed Extra Virgin Olive Oil',
+        vendor: 'PantryGold Organics',
+        category: 'grocery',
+        price: 449,
+        unit: '500 ml • Glass Bottle',
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80',
+      },
+
+      // Pharmacies
+      {
+        id: 'phar-1',
+        name: 'Vitamin C + Zinc Immunity Tabs',
+        vendor: 'CarePlus Pharmacy',
+        category: 'pharmacy',
+        price: 249,
+        unit: '20 Effervescent Orange Tablets',
+        image: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'phar-2',
+        name: 'Home First-Aid & Essential Care Kit',
+        vendor: 'MedTrust 24x7',
+        category: 'pharmacy',
+        price: 369,
+        unit: '24 Essential Pieces • Compact Case',
+        image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'phar-3',
+        name: 'Daily Multivitamin & Electrolytes',
+        vendor: 'WellnessRx India',
+        category: 'pharmacy',
+        price: 189,
+        unit: 'Pack of 30 Capsules',
+        image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=700&q=80',
+      },
+
+      // Apparel
+      {
+        id: 'appa-1',
+        name: 'Supima Cotton Crewneck T-Shirt',
+        vendor: 'LoomCraft Studio',
+        category: 'apparel',
+        price: 599,
+        unit: 'Unisex • Breathable 220 GSM',
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'appa-2',
+        name: 'Relaxed Everyday Linen Joggers',
+        vendor: 'Thread & Drift',
+        category: 'apparel',
+        price: 899,
+        unit: 'All-Day Comfort • Sizes S–XL',
+        image: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 'appa-3',
+        name: 'Minimalist Organic Canvas Tote',
+        vendor: 'Atelier Bombay',
+        category: 'apparel',
+        price: 499,
+        unit: 'Heavy-Duty Everyday Carryall',
+        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80',
+      },
+    ];
+
+    // 3 Curated Popular Bundles matching Image 4 copy & pricing with 3 distinct relevant photos
+    const POPULAR_BUNDLES = [
+      {
+        id: 'bundle-weekend-haul',
+        badge: 'Most Popular',
+        categoryLabel: '3 categories',
+        categories: ['grocery', 'restaurants', 'pharmacy'],
+        title: 'THE WEEKEND HAUL',
+        subtitle: 'Groceries + Dinner + Medicines',
+        price: 1299,
+        originalPrice: 1899,
+        saveAmount: 600,
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+        fallback: 'from-amber-950 via-stone-900 to-obsidian',
+      },
+      {
+        id: 'bundle-wellness',
+        badge: 'Health Pick',
+        categoryLabel: '2 categories',
+        categories: ['pharmacy', 'grocery'],
+        title: 'THE WELLNESS BUNDLE',
+        subtitle: 'Pharmacy + Healthy Groceries',
+        price: 899,
+        originalPrice: 1299,
+        saveAmount: 400,
+        image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80',
+        fallback: 'from-emerald-950 via-teal-950 to-obsidian',
+      },
+      {
+        id: 'bundle-style-snack',
+        badge: 'Trending',
+        categoryLabel: '2 categories',
+        categories: ['apparel', 'restaurants'],
+        title: 'THE STYLE & SNACK',
+        subtitle: 'Apparel + Restaurant Order',
+        price: 1799,
+        originalPrice: 2499,
+        saveAmount: 700,
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+        fallback: 'from-stone-800 via-zinc-900 to-obsidian',
+      },
+    ];
+
+    // Live State
+    let activeFilter = 'all';
+    // Cart items: { id, type: 'product'|'bundle', primaryCategory, categories: [], name, subtitle, price, originalPrice, image, qty }
+    let cart = [];
+    let lastOrder = null;
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    /**
+     * Hero Custom Photo Upload + Drag & Drop
+     * Replaces hero background and automatically hides the CSS smartphone mockup
+     */
+    function handleHeroImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Invalid File', 'Please select a JPG, PNG, or WebP image.');
+        return;
+      }
+      try {
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const heroImg = document.getElementById('hero-bg-image');
+          const phoneMockup = document.getElementById('hero-phone-mockup');
+          const resetBtn = document.getElementById('hero-reset-btn');
+
+          if (heroImg && evt.target?.result) {
+            heroImg.src = evt.target.result;
+            heroImg.style.opacity = '1';
+          }
+          if (phoneMockup) {
+            phoneMockup.classList.add('!hidden');
+          }
+          if (resetBtn) {
+            resetBtn.classList.remove('hidden');
+            resetBtn.classList.add('inline-flex');
+          }
+          showToast('<strong>Hero Image Updated</strong>', 'Your custom hero photo is now live behind the typography.');
+        };
+        reader.readAsDataURL(file);
+      } catch (err) {
+        console.error('Hero image upload error:', err);
+        showToast('Upload Failed', 'Could not read the selected image file.');
+      }
+    }
+
+    function resetHeroImage() {
+      const heroImg = document.getElementById('hero-bg-image');
+      const phoneMockup = document.getElementById('hero-phone-mockup');
+      const resetBtn = document.getElementById('hero-reset-btn');
+      const input = document.getElementById('hero-image-upload');
+
+      if (heroImg) {
+        heroImg.src = DEFAULT_HERO_BG;
+        heroImg.style.opacity = '1';
+      }
+      if (phoneMockup) {
+        phoneMockup.classList.remove('!hidden');
+      }
+      if (resetBtn) {
+        resetBtn.classList.add('hidden');
+        resetBtn.classList.remove('inline-flex');
+      }
+      if (input) input.value = '';
+      showToast('<strong>Default Hero Restored</strong>', 'Back to the built-in vegetable box & delivery screen scene.');
+    }
+
+    function initHeroDragAndDrop() {
+      const hero = document.getElementById('home');
+      const overlay = document.getElementById('hero-drop-overlay');
+      if (!hero || !overlay) return;
+
+      let dragCounter = 0;
+
+      hero.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        dragCounter++;
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      });
+
+      hero.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+
+      hero.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dragCounter--;
+        if (dragCounter <= 0) {
+          dragCounter = 0;
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      });
+
+      hero.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragCounter = 0;
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+
+        const file = e.dataTransfer?.files?.[0];
+        if (file) {
+          handleHeroImageFile(file);
+        }
+      });
+    }
+
+    /**
+     * Header 'Shop Now' Behavior:
+     * Opens the cart drawer if the user already has items in their bag,
+     * otherwise smoothly scrolls straight to the Live Bundle Builder (#shop).
+     */
+    function handleHeaderShopNow() {
+      if (cart.length > 0) {
+        openCartDrawer();
+      } else {
+        const shopEl = document.getElementById('shop');
+        if (shopEl) shopEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Calculate live bundle metrics:
+     * - Unique categories active across individual items + curated bundles
+     * - Discount tier: 2 cats -> 15%, 3 cats -> 25%, 4 cats -> 40% + Free Priority Delivery
+     * - Free delivery unlocked at ₹499 subtotal OR 4 categories
+     */
+    function getCartMetrics() {
+      const uniqueCats = new Set();
+      let totalItems = 0;
+      let originalTotal = 0;
+      let individualTotal = 0;
+      let bundleSavings = 0;
+
+      cart.forEach((item) => {
+        totalItems += item.qty;
+        originalTotal += item.originalPrice * item.qty;
+        item.categories.forEach((cat) => uniqueCats.add(cat));
+
+        if (item.type === 'bundle') {
+          bundleSavings += (item.originalPrice - item.price) * item.qty;
+        } else {
+          individualTotal += item.price * item.qty;
+        }
+      });
+
+      const catCount = uniqueCats.size;
+      let tierPercent = 0;
+      if (catCount >= 4) tierPercent = 40;
+      else if (catCount === 3) tierPercent = 25;
+      else if (catCount === 2) tierPercent = 15;
+
+      const tierDiscount = Math.round(individualTotal * (tierPercent / 100));
+      const totalSavings = bundleSavings + tierDiscount;
+      const merchandiseTotal = originalTotal - totalSavings;
+
+      const freePriority = catCount >= 4;
+      const isFreeDelivery = totalItems > 0 && (merchandiseTotal >= 499 || freePriority);
+      const deliveryFee = totalItems === 0 ? 0 : (isFreeDelivery ? 0 : 49);
+      const finalTotal = merchandiseTotal + deliveryFee;
+      const toFreeDelivery = Math.max(0, 499 - merchandiseTotal);
+
+      return {
+        uniqueCats,
+        catCount,
+        tierPercent,
+        totalItems,
+        originalTotal,
+        totalSavings,
+        merchandiseTotal,
+        freePriority,
+        isFreeDelivery,
+        deliveryFee,
+        finalTotal,
+        toFreeDelivery,
+      };
+    }
+
+    // Add individual product
+    function addProduct(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const existing = cart.find((i) => i.id === prod.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          type: 'product',
+          primaryCategory: prod.category,
+          categories: [prod.category],
+          name: prod.name,
+          subtitle: prod.vendor,
+          price: prod.price,
+          originalPrice: prod.price,
+          image: prod.image,
+          qty: 1,
+        });
+      }
+
+      syncUI();
+      const metrics = getCartMetrics();
+      showToast(
+        `Added <strong>${prod.name}</strong>`,
+        metrics.tierPercent > 0
+          ? `${metrics.tierPercent}% OFF multi-category bonus active!`
+          : 'Add 1 more category to unlock 15% OFF.'
+      );
+    }
+
+    // Add curated bundle
+    function addPopularBundle(bundleId) {
+      const b = POPULAR_BUNDLES.find((item) => item.id === bundleId);
+      if (!b) return;
+
+      const existing = cart.find((i) => i.id === b.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: b.id,
+          type: 'bundle',
+          primaryCategory: 'bundles',
+          categories: [...b.categories],
+          name: b.title,
+          subtitle: `${b.categoryLabel} • ${b.subtitle}`,
+          price: b.price,
+          originalPrice: b.originalPrice,
+          image: b.image,
+          qty: 1,
+        });
+      }
+
+      syncUI();
+      showToast(`Added <strong>${b.title}</strong>`, `Instant savings of ${formatINR(b.saveAmount)} unlocked!`);
+    }
+
+    function changeQty(itemId, delta) {
+      const idx = cart.findIndex((i) => i.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      syncUI();
+    }
+
+    function removeItem(itemId) {
+      cart = cart.filter((i) => i.id !== itemId);
+      syncUI();
+    }
+
+    function setCategoryFilter(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === filterKey;
+        btn.className = isActive
+          ? 'filter-tab px-5 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer bg-obsidian text-white'
+          : 'filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer bg-alabaster text-obsidian border border-[#ECEAE4] hover:border-amberbrand';
+      });
+      renderProducts();
+    }
+
+    function jumpToCategory(catKey) {
+      closeCartDrawer();
+      setCategoryFilter(catKey);
+      const el = document.getElementById('shop');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Render Popular Bundles (Section 6 — exact Image 4 layout)
+    function renderPopularBundles() {
+      const grid = document.getElementById('popular-bundles-grid');
+      if (!grid) return;
+
+      grid.innerHTML = POPULAR_BUNDLES.map((b) => {
+        const inCart = cart.find((i) => i.id === b.id);
+        const qty = inCart ? inCart.qty : 0;
+
+        return `
+          <article class="group rounded-2xl bg-white border border-[#ECEAE4] overflow-hidden shadow-[0_8px_24px_-12px_rgba(8,8,10,0.08)] hover:shadow-[0_18px_36px_-14px_rgba(8,8,10,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Top Photo Height 210px with Top-Left Amber Badge -->
+            <div class="relative h-[210px] overflow-hidden bg-gradient-to-br ${b.fallback}">
+              <img
+                src="${b.image}"
+                alt="${b.title} — ${b.subtitle}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                onerror="this.onerror=null;this.style.opacity='0';"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-amberbrand text-obsidian text-xs font-bold shadow-sm">
+                ${b.badge}
+              </span>
+            </div>
+
+            <!-- Clean White Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-medium text-muted-mid">${b.categoryLabel}</p>
+                <h3 class="font-display font-bold uppercase text-2xl text-obsidian tracking-wide mt-1">${b.title}</h3>
+                <p class="text-sm text-muted-dark mt-0.5">${b.subtitle}</p>
+              </div>
+
+              <div class="mt-5">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xl font-bold text-amberbrand">${formatINR(b.price)}</span>
+                    <span class="text-sm text-muted-mid line-through">${formatINR(b.originalPrice)}</span>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-amberbrand-pale text-amber-700 text-xs font-bold">
+                    Save ${formatINR(b.saveAmount)}
+                  </span>
+                </div>
+
+                ${qty === 0 ? `
+                  <button
+                    type="button"
+                    onclick="addPopularBundle('${b.id}')"
+                    class="w-full py-2.5 px-4 rounded-full bg-obsidian hover:bg-amberbrand text-white hover:text-obsidian text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    + Add Bundle
+                  </button>
+                ` : `
+                  <div class="w-full py-1.5 px-3 rounded-full bg-amberbrand-pale border border-amberbrand/40 flex items-center justify-between">
+                    <span class="text-xs font-bold text-obsidian pl-1">In Bag (${qty})</span>
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" onclick="changeQty('${b.id}', -1)" class="w-6 h-6 rounded-full bg-white text-obsidian font-bold flex items-center justify-center hover:bg-obsidian hover:text-white transition-colors cursor-pointer">−</button>
+                      <button type="button" onclick="changeQty('${b.id}', 1)" class="w-6 h-6 rounded-full bg-amberbrand text-obsidian font-bold flex items-center justify-center hover:bg-amberbrand-hover transition-colors cursor-pointer">+</button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Interactive 12-Product Bundle Builder Grid (#shop)
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      const list = activeFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeFilter);
+
+      grid.innerHTML = list.map((prod) => {
+        const cat = CATEGORIES[prod.category];
+        const inCart = cart.find((i) => i.id === prod.id);
+        const qty = inCart ? inCart.qty : 0;
+
+        return `
+          <div class="group rounded-2xl bg-white border border-[#ECEAE4] overflow-hidden shadow-[0_6px_20px_-10px_rgba(8,8,10,0.08)] hover:shadow-[0_14px_30px_-12px_rgba(8,8,10,0.14)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
+            <div class="relative h-44 overflow-hidden bg-gradient-to-br ${cat.fallback}">
+              <img
+                src="${prod.image}"
+                alt="${prod.name}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null;this.style.opacity='0';"
+              />
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${cat.pillBg}">
+                <span>${cat.icon}</span>
+                <span>${cat.short}</span>
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted-mid">${prod.vendor}</p>
+                <h3 class="text-sm sm:text-base font-bold text-obsidian mt-1 leading-snug">${prod.name}</h3>
+                <p class="text-xs text-muted-dark mt-1">${prod.unit}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
+                <span class="text-base font-bold text-obsidian">${formatINR(prod.price)}</span>
+
+                ${qty === 0 ? `
+                  <button
+                    type="button"
+                    onclick="addProduct('${prod.id}')"
+                    class="px-4 py-1.5 rounded-full bg-obsidian hover:bg-amberbrand text-white hover:text-obsidian text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    + Add
+                  </button>
+                ` : `
+                  <div class="inline-flex items-center gap-2 bg-amberbrand-pale border border-amberbrand/40 rounded-full p-0.5">
+                    <button type="button" onclick="changeQty('${prod.id}', -1)" class="w-6 h-6 rounded-full bg-white hover:bg-obsidian hover:text-white text-obsidian font-bold text-xs flex items-center justify-center transition-colors cursor-pointer" aria-label="Decrease quantity">−</button>
+                    <span class="min-w-[16px] text-center text-xs font-bold text-obsidian">${qty}</span>
+                    <button type="button" onclick="changeQty('${prod.id}', 1)" class="w-6 h-6 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian font-bold text-xs flex items-center justify-center transition-colors cursor-pointer" aria-label="Increase quantity">+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Live Discount Tracker in #shop
+    function renderDiscountTracker(metrics) {
+      const headline = document.getElementById('tracker-headline');
+      const subtext = document.getElementById('tracker-subtext');
+      const fill = document.getElementById('tracker-progress-fill');
+      const pills = document.getElementById('tracker-category-pills');
+
+      const widths = { 0: 4, 1: 25, 2: 52, 3: 76, 4: 100 };
+      if (fill) fill.style.width = `${widths[Math.min(4, metrics.catCount)]}%`;
+
+      if (headline && subtext) {
+        if (metrics.catCount === 0) {
+          headline.textContent = 'Add items from 2+ categories to unlock 15% – 40% OFF';
+          subtext.textContent = '2 categories → 15% OFF • 3 categories → 25% OFF • 4 categories → 40% OFF + Free Priority Delivery';
+        } else if (metrics.catCount === 1) {
+          headline.textContent = '1 category added — add 1 more category to unlock 15% OFF!';
+          subtext.textContent = 'Mix items across any two categories to activate instant bundle savings.';
+        } else if (metrics.catCount === 2) {
+          headline.textContent = '15% OFF Unlocked! Add a 3rd category for 25% OFF.';
+          subtext.textContent = `Current savings in bag: ${formatINR(metrics.totalSavings)}`;
+        } else if (metrics.catCount === 3) {
+          headline.textContent = '25% OFF Unlocked! Add the 4th category for 40% OFF + Free Priority.';
+          subtext.textContent = `Current savings in bag: ${formatINR(metrics.totalSavings)}`;
+        } else {
+          headline.textContent = 'Max Tier Unlocked: 40% OFF + Free Priority Delivery!';
+          subtext.textContent = `All 4 categories active — saving ${formatINR(metrics.totalSavings)} in one single delivery.`;
+        }
+      }
+
+      if (pills) {
+        pills.innerHTML = Object.values(CATEGORIES).map((c) => {
+          const active = metrics.uniqueCats.has(c.id);
+          return `
+            <button
+              type="button"
+              onclick="setCategoryFilter('${c.id}')"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-emerald-100 border border-emerald-400/50 text-emerald-800'
+                  : 'bg-white border border-[#E5E2DA] text-muted-dark hover:border-amberbrand'
+              }"
+            >
+              <span>${active ? '✓' : c.icon}</span>
+              <span>${c.short}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      [2, 3, 4].forEach((tier) => {
+        const box = document.getElementById(`tier-box-${tier}`);
+        if (!box) return;
+        const badge = box.querySelector('.tier-pill');
+        const unlocked = metrics.catCount >= tier;
+        if (unlocked) {
+          box.className = 'rounded-xl border-2 border-amberbrand bg-amberbrand-pale px-4 py-3 flex items-center justify-between transition-all';
+          if (badge) {
+            badge.textContent = 'Unlocked ✓';
+            badge.className = 'tier-pill px-2.5 py-0.5 rounded-full bg-amberbrand text-obsidian text-[11px] font-bold';
+          }
+        } else {
+          box.className = 'rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 flex items-center justify-between transition-all';
+          if (badge) {
+            badge.textContent = tier === 4 ? 'Max Tier' : 'Locked';
+            badge.className = 'tier-pill px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[11px] font-bold';
+          }
+        }
+      });
+    }
+
+    // Render Slide-Over Bundle Bag Drawer with Items Grouped by Category
+    function renderCartDrawer(metrics) {
+      const delText = document.getElementById('drawer-delivery-text');
+      const delPct = document.getElementById('drawer-delivery-pct');
+      const delBar = document.getElementById('drawer-delivery-bar');
+
+      if (metrics.freePriority) {
+        delText.textContent = 'FREE Priority Delivery unlocked (4/4 categories)!';
+        delPct.textContent = '100%';
+        delBar.style.width = '100%';
+      } else if (metrics.isFreeDelivery) {
+        delText.textContent = 'FREE Delivery unlocked on your bundle!';
+        delPct.textContent = '100%';
+        delBar.style.width = '100%';
+      } else {
+        const pct = Math.min(100, Math.round((metrics.merchandiseTotal / 499) * 100));
+        delText.textContent = `Add ${formatINR(metrics.toFreeDelivery)} more for FREE delivery`;
+        delPct.textContent = `${pct}%`;
+        delBar.style.width = `${pct}%`;
+      }
+
+      const tierBadge = document.getElementById('drawer-tier-badge');
+      const tierNote = document.getElementById('drawer-tier-note');
+      const catGrid = document.getElementById('drawer-cat-grid');
+
+      if (metrics.tierPercent > 0) {
+        tierBadge.textContent = `${metrics.tierPercent}% OFF ACTIVE`;
+        tierBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
+      } else {
+        tierBadge.textContent = '0% OFF';
+        tierBadge.className = 'px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-bold';
+      }
+
+      if (metrics.catCount === 0) tierNote.textContent = 'Add items from 2+ categories to unlock 15% – 40% OFF.';
+      else if (metrics.catCount === 1) tierNote.textContent = 'Add 1 more category to activate 15% OFF!';
+      else if (metrics.catCount === 2) tierNote.textContent = '15% OFF active! Add 1 more category for 25% OFF.';
+      else if (metrics.catCount === 3) tierNote.textContent = '25% OFF active! Add the 4th category for 40% OFF + Free Priority.';
+      else tierNote.textContent = 'Max 40% OFF + Free Priority Delivery active!';
+
+      catGrid.innerHTML = Object.values(CATEGORIES).map((c) => {
+        const active = metrics.uniqueCats.has(c.id);
+        return `
+          <button
+            type="button"
+            onclick="jumpToCategory('${c.id}')"
+            class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+              active
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-alabaster border-[#ECEAE4] text-muted-dark hover:border-amberbrand'
+            }"
+          >
+            <span class="flex items-center gap-1.5"><span>${c.icon}</span><span>${c.short}</span></span>
+            <span class="text-[10px] font-bold ${active ? 'text-emerald-700' : 'text-amber-600'}">${active ? '✓ ADDED' : '+ ADD'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const listContainer = document.getElementById('drawer-grouped-items');
+      const checkoutBtn = document.getElementById('place-order-btn');
+
+      if (cart.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-alabaster border border-[#ECEAE4] flex items-center justify-center text-2xl">🛍️</div>
+            <h3 class="font-bold text-base text-obsidian">Your Bundle Bag is empty</h3>
+            <p class="text-xs text-muted-dark max-w-[240px] mx-auto leading-relaxed">
+              Mix items from Restaurants, Grocery Marts, Pharmacies, and Apparel to save up to 40% in one delivery.
+            </p>
+            <button
+              type="button"
+              onclick="jumpToCategory('all')"
+              class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-obsidian hover:bg-amberbrand text-white hover:text-obsidian text-xs font-bold transition-colors cursor-pointer"
+            >
+              <span>Browse Items</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        // Group cart items by category
+        const groupOrder = [
+          { key: 'bundles',     label: 'Curated Bundles', icon: '🎁' },
+          { key: 'restaurants', label: 'Restaurants',     icon: '🍽️' },
+          { key: 'grocery',     label: 'Grocery Marts',   icon: '🛒' },
+          { key: 'pharmacy',    label: 'Pharmacies',      icon: '💊' },
+          { key: 'apparel',     label: 'Apparel',         icon: '👗' },
+        ];
+
+        const sectionsHtml = groupOrder.map((grp) => {
+          const items = cart.filter((item) => item.primaryCategory === grp.key);
+          if (items.length === 0) return '';
+
+          return `
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted-dark flex items-center gap-1.5">
+                  <span>${grp.icon}</span>
+                  <span>${grp.label}</span>
+                </span>
+                <span class="text-[11px] font-semibold text-muted-mid">${items.reduce((s, i) => s + i.qty, 0)} item(s)</span>
+              </div>
+              <div class="space-y-2.5">
+                ${items.map((item) => `
+                  <div class="flex gap-3 p-3 rounded-2xl bg-alabaster border border-[#ECEAE4]">
+                    <img
+                      src="${item.image}"
+                      alt="${item.name}"
+                      class="w-14 h-14 rounded-xl object-cover shrink-0 bg-zinc-200"
+                      onerror="this.onerror=null;this.style.opacity='0';"
+                    />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <h4 class="text-sm font-bold text-obsidian leading-tight truncate">${item.name}</h4>
+                        <button type="button" onclick="removeItem('${item.id}')" class="text-muted-mid hover:text-red-500 cursor-pointer shrink-0" aria-label="Remove item">
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                        </button>
+                      </div>
+                      <p class="text-[11px] text-muted-dark truncate mt-0.5">${item.subtitle}</p>
+                      <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-baseline gap-1.5">
+                          <span class="text-sm font-bold text-obsidian">${formatINR(item.price * item.qty)}</span>
+                          ${item.originalPrice > item.price ? `<span class="text-[11px] text-muted-mid line-through">${formatINR(item.originalPrice * item.qty)}</span>` : ''}
+                        </div>
+                        <div class="inline-flex items-center gap-2 bg-white border border-[#E5E2DA] rounded-full px-1.5 py-0.5">
+                          <button type="button" onclick="changeQty('${item.id}', -1)" class="w-5 h-5 rounded-full hover:bg-zinc-100 text-obsidian font-bold text-xs flex items-center justify-center cursor-pointer">−</button>
+                          <span class="text-xs font-bold text-obsidian min-w-[14px] text-center">${item.qty}</span>
+                          <button type="button" onclick="changeQty('${item.id}', 1)" class="w-5 h-5 rounded-full hover:bg-amberbrand text-obsidian font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listContainer.innerHTML = sectionsHtml;
+        checkoutBtn.disabled = false;
+      }
+
+      // Totals Summary
+      document.getElementById('summary-original').textContent = formatINR(metrics.originalTotal);
+      document.getElementById('summary-savings-label').textContent = metrics.tierPercent > 0
+        ? `Bundle Savings (${metrics.tierPercent}% Tier)`
+        : 'Bundle Savings';
+      document.getElementById('summary-savings').textContent = metrics.totalSavings > 0
+        ? `-${formatINR(metrics.totalSavings)}`
+        : '₹0';
+
+      const delEl = document.getElementById('summary-delivery');
+      if (metrics.totalItems === 0) {
+        delEl.textContent = '₹0';
+        delEl.className = 'font-semibold text-obsidian';
+      } else if (metrics.freePriority) {
+        delEl.textContent = 'FREE Priority';
+        delEl.className = 'font-bold text-emerald-700';
+      } else if (metrics.isFreeDelivery) {
+        delEl.textContent = 'FREE';
+        delEl.className = 'font-bold text-emerald-700';
+      } else {
+        delEl.textContent = '₹49';
+        delEl.className = 'font-semibold text-obsidian';
+      }
+
+      document.getElementById('summary-total').textContent = formatINR(metrics.finalTotal);
+    }
+
+    // Master Sync
+    function syncUI() {
+      const metrics = getCartMetrics();
+
+      // Header Shop Now badge
+      const navBadge = document.getElementById('nav-cart-badge');
+      const builderBadge = document.getElementById('builder-bag-badge');
+      const mobileMenuCount = document.getElementById('mobile-menu-count');
+
+      if (navBadge) {
+        navBadge.textContent = metrics.totalItems;
+        if (metrics.totalItems > 0) {
+          navBadge.classList.remove('hidden');
+          navBadge.classList.add('inline-flex');
+        } else {
+          navBadge.classList.add('hidden');
+          navBadge.classList.remove('inline-flex');
+        }
+      }
+      if (builderBadge) builderBadge.textContent = metrics.totalItems;
+      if (mobileMenuCount) mobileMenuCount.textContent = `${metrics.totalItems} item${metrics.totalItems === 1 ? '' : 's'}`;
+
+      // Mobile Floating Bottom Bar
+      const mobileBar = document.getElementById('mobile-floating-bar');
+      if (mobileBar) {
+        if (metrics.totalItems > 0) {
+          mobileBar.classList.remove('hidden');
+          document.getElementById('mobile-bar-count').textContent = `${metrics.totalItems} item${metrics.totalItems > 1 ? 's' : ''}`;
+          document.getElementById('mobile-bar-total').textContent = formatINR(metrics.finalTotal);
+          document.getElementById('mobile-bar-sub').textContent = metrics.totalSavings > 0
+            ? `Saving ${formatINR(metrics.totalSavings)} (${metrics.catCount} cat)`
+            : `${metrics.catCount} category in bag`;
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+      }
+
+      renderDiscountTracker(metrics);
+      renderProducts();
+      renderPopularBundles();
+      renderCartDrawer(metrics);
+    }
+
+    // Drawer Controls
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Place Single Bundle Order -> Opens Animated Order Confirmation Modal
+    function placeSingleBundleOrder() {
+      if (cart.length === 0) return;
+
+      const metrics = getCartMetrics();
+      const city = document.getElementById('checkout-city')?.value || 'Bengaluru';
+      const orderId = `BB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      lastOrder = {
+        id: orderId,
+        city,
+        savings: metrics.totalSavings,
+        total: metrics.finalTotal,
+      };
+
+      document.getElementById('modal-order-id').textContent = orderId;
+      document.getElementById('modal-order-city').textContent = `${city} • Same-Day`;
+      document.getElementById('modal-order-savings').textContent = formatINR(metrics.totalSavings);
+      document.getElementById('modal-order-total').textContent = formatINR(metrics.finalTotal);
+
+      cart = [];
+      syncUI();
+      closeCartDrawer();
+
+      setTimeout(() => {
+        const modal = document.getElementById('order-confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }, 220);
+
+      showToast(`<strong>Order ${orderId} Placed!</strong>`, `Consolidated delivery to ${city} in 45–60 mins.`);
+    }
+
+    function closeOrderConfirmModal() {
+      const modal = document.getElementById('order-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openTrackerFromConfirmation() {
+      closeOrderConfirmModal();
+      openInfoModal('track');
+    }
+
+    // Mobile Menu Controls
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('icon-hamburger');
+      const close = document.getElementById('icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      const hidden = menu.classList.toggle('hidden');
+      ham.classList.toggle('hidden', !hidden);
+      close.classList.toggle('hidden', hidden);
+      btn.setAttribute('aria-expanded', String(!hidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu.classList.contains('hidden')) toggleMobileMenu();
+    }
+
+    // Footer Support & Track Order Modals
+    function openInfoModal(type) {
+      const modal = document.getElementById('info-modal');
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+
+      const contentMap = {
+        faqs: {
+          title: 'Frequently Asked Questions',
+          html: `
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                <h4 class="font-bold text-white mb-1">How does automatic bundle pricing work?</h4>
+                <p class="text-xs text-muted-mid leading-relaxed">Combine 2 categories for 15% OFF, 3 categories for 25% OFF, or all 4 categories for 40% OFF + Free Priority Delivery automatically at checkout.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                <h4 class="font-bold text-white mb-1">Are hot meals packed separately from groceries &amp; apparel?</h4>
+                <p class="text-xs text-muted-mid leading-relaxed">Yes! Every single-delivery kit uses separate thermal compartments for food, chilled liners for fresh produce, tamper-evident sleeves for pharmacy orders, and dry protective bags for apparel.</p>
+              </div>
+            </div>
+          `,
+        },
+        shipping: {
+          title: 'Shipping Policy',
+          html: `
+            <p class="leading-relaxed">BundleBag consolidates all partner store pickups into one streamlined same-day delivery across your city.</p>
+            <ul class="list-disc pl-5 space-y-2 text-muted-light">
+              <li><strong class="text-white">Free Delivery:</strong> Automatically unlocked on bundles above ₹499.</li>
+              <li><strong class="text-white">Free Priority Express:</strong> Unlocked when bundling all 4 categories.</li>
+              <li><strong class="text-white">Flat Single Fee:</strong> ₹49 on orders under ₹499 regardless of store count.</li>
+            </ul>
+          `,
+        },
+        returns: {
+          title: 'Returns & Exchanges',
+          html: `
+            <ul class="list-disc pl-5 space-y-2 text-muted-light">
+              <li><strong class="text-white">Apparel:</strong> 7-day easy size exchange or full refund.</li>
+              <li><strong class="text-white">Restaurants &amp; Grocery:</strong> Instant replacement or refund within 2 hours for freshness or quality concerns.</li>
+              <li><strong class="text-white">Pharmacies:</strong> Sealed, unopened wellness packs eligible for 5-day return.</li>
+            </ul>
+          `,
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          html: `
+            <p class="leading-relaxed">BundleBag (<strong class="text-white">bundlebag.in</strong>) protects all personal and payment information under India's DPDP Act using end-to-end encryption. We never sell user data.</p>
+          `,
+        },
+        contact: {
+          title: 'Contact BundleBag',
+          html: `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <p class="text-[11px] uppercase text-amberbrand font-bold">Support Email</p>
+                <p class="text-white font-semibold mt-1">care@bundlebag.in</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <p class="text-[11px] uppercase text-amberbrand font-bold">Hours</p>
+                <p class="text-white font-semibold mt-1">7 AM – 11 PM IST Daily</p>
+              </div>
+            </div>
+            <form onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2">
+              <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-muted-dark text-sm focus:outline-none focus:border-amberbrand" />
+              <input type="email" required placeholder="Your Email" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-muted-dark text-sm focus:outline-none focus:border-amberbrand" />
+              <textarea rows="2" required placeholder="How can we help?" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-muted-dark text-sm focus:outline-none focus:border-amberbrand"></textarea>
+              <button type="submit" class="w-full py-3 rounded-full bg-amberbrand hover:bg-amberbrand-hover text-obsidian font-bold text-sm cursor-pointer">Send Message</button>
+            </form>
+          `,
+        },
+        track: {
+          title: 'Track Your Bundle Order',
+          html: `
+            <p class="text-xs text-muted-mid">Enter your Order ID to check live multi-category hub consolidation.</p>
+            <div class="flex gap-2">
+              <input id="track-input" type="text" value="${lastOrder ? lastOrder.id : 'BB-2026-4912'}" class="flex-1 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-amberbrand" />
+              <button type="button" onclick="runTrackOrder()" class="px-5 py-2.5 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-obsidian text-xs font-bold cursor-pointer">Track</button>
+            </div>
+            <div id="track-status-card" class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amberbrand">● CONSOLIDATING AT HUB</span>
+                <span class="text-muted-mid">ETA: 42 mins</span>
+              </div>
+              <p class="text-emerald-400">✓ Multi-category order confirmed</p>
+              <p class="text-emerald-400">✓ Grocery, Pharma &amp; Apparel packed in smart kit</p>
+              <p class="text-amberbrand font-semibold">→ Collecting fresh hot restaurant order</p>
+              <p class="text-muted-dark">○ Single rider dispatch to your doorstep</p>
+            </div>
+          `,
+        },
+      };
+
+      const item = contentMap[type] || contentMap.faqs;
+      title.textContent = item.title;
+      body.innerHTML = item.html;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeInfoModal();
+      showToast('<strong>Message Sent!</strong>', 'Our team at care@bundlebag.in will reply shortly.');
+    }
+
+    function runTrackOrder() {
+      const val = document.getElementById('track-input')?.value.trim() || 'BB-2026-4912';
+      const box = document.getElementById('track-status-card');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-emerald-400">● OUT FOR SINGLE DELIVERY (${val})</span>
+          <span class="text-amberbrand font-bold">35 mins</span>
+        </div>
+        <p class="text-emerald-400">✓ All categories bundled in insulated multi-zone kit</p>
+        <p class="text-amberbrand font-semibold">→ Partner en route in ${lastOrder ? lastOrder.city : 'Bengaluru'}</p>
+      `;
+    }
+
+    // Toast Notifications
+    function showToast(titleHtml, messageText) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-2xl bg-obsidian-nav text-white border border-amberbrand/40 shadow-2xl animate-popIn';
+      el.innerHTML = `
+        <div class="w-7 h-7 rounded-lg bg-amberbrand text-obsidian flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <div class="text-xs leading-snug">
+          <p class="text-white text-sm">${titleHtml}</p>
+          <p class="text-muted-mid mt-0.5">${messageText}</p>
+        </div>
+      `;
+      container.appendChild(el);
+
+      while (container.children.length > 3) {
+        container.removeChild(container.firstChild);
+      }
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    // Scroll-Spy Active Nav State
+    function initScrollSpy() {
+      const ids = ['home', 'how-it-works', 'deals', 'shop', 'contact'];
+      const links = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const pos = window.scrollY + 150;
+        ids.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= pos) current = id;
+        });
+
+        links.forEach((link) => {
+          const match = link.getAttribute('data-nav') === current;
+          link.classList.toggle('text-amberbrand', match);
+          link.classList.toggle('text-muted-light', !match);
+        });
+      }, { passive: true });
+    }
+
+    // Escape Key Handler
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCartDrawer();
+        closeOrderConfirmModal();
+        closeInfoModal();
+        closeMobileMenu();
+      }
+    });
+
+    // Boot Application
+    document.addEventListener('DOMContentLoaded', () => {
+      syncUI();
+      initHeroDragAndDrop();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
